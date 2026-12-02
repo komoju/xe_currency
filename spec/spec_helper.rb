@@ -12,8 +12,7 @@ def fixture_path
 end
 
 def get_response(filename)
-  file = File.open(File.join(fixture_path, filename))
-  file.read
+  File.read(File.join(fixture_path, filename))
 end
 
 RSpec.configure do |config|

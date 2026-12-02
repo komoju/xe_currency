@@ -29,8 +29,4 @@ Gem::Specification.new do |spec|
   spec.files =  Dir.glob('{lib,spec}/**/*')
   spec.files += %w[LICENSE.txt README.md]
   spec.files += %w[Rakefile xe_currency.gemspec]
-
-  spec.add_development_dependency 'rspec', '>= 3.0.0'
-  spec.add_development_dependency 'rubocop', '~> 1.29'
-  spec.add_development_dependency 'webmock'
 end
