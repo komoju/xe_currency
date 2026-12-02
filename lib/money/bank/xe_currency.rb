@@ -92,7 +92,7 @@ class Money
       #   @bank = XeCurrency.new  #=> <Money::Bank::XeCurrency...>
       #   @bank.get_rate(:USD, :EUR)  #=> 0.776337241
       def get_rate(from, to)
-        expire_rates
+        expire_rates!
 
         from_iso_code = from.iso_code
         to_iso_code = to.iso_code
@@ -103,15 +103,12 @@ class Money
       ##
       # Flushes all the rates if they are expired.
       #
-      # @return [Boolean]
-      def expire_rates
-        if self.class.ttl_in_seconds && self.class.rates_expiration <= Time.now
-          flush_rates
-          self.class.refresh_rates_expiration!
-          true
-        else
-          false
-        end
+      # @return [void]
+      def expire_rates!
+        return unless self.class.ttl_in_seconds && self.class.rates_expiration <= Time.now
+
+        flush_rates
+        self.class.refresh_rates_expiration!
       end
 
       private

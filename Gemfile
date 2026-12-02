@@ -6,3 +6,9 @@ source 'https://rubygems.org'
 gemspec
 
 gem 'pry-byebug'
+
+group :development, :test do
+  gem 'rspec', '>= 3.0.0'
+  gem 'rubocop', '~> 1.29'
+  gem 'webmock'
+end
