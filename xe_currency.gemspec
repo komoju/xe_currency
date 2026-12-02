@@ -24,7 +24,7 @@ Gem::Specification.new do |spec|
           'public gem pushes.'
   end
 
-  spec.add_dependency 'money', '~> 6.13'
+  spec.add_dependency 'money', '>= 6.13', '< 8'
 
   spec.files =  Dir.glob('{lib,spec}/**/*')
   spec.files += %w[LICENSE.txt README.md]
