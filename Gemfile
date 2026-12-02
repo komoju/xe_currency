@@ -9,6 +9,6 @@ gem 'pry-byebug'
 
 group :development, :test do
   gem 'rspec', '>= 3.0.0'
-  gem 'rubocop', '~> 1.29'
+  gem 'rubocop', '~> 1.93.0'
   gem 'webmock'
 end
